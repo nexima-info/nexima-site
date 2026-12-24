@@ -212,16 +212,14 @@ footer .in{padding-block:26px}
   const movie = document.getElementById('movie');
   const button = document.getElementById('play');
   const name = matchMedia('(max-width: 900px)').matches ? 'images/logo-movie' : 'images/logo-movie-wide';
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const label = () => button.textContent = !movie.paused ? '停止' : movie.ended ? '▶ もう一度見る' : '▶ 動画を再生';
   const play = () => movie.play().catch(label);
   movie.poster = name + '.jpg';
-  movie.preload = still ? 'none' : 'auto';
   movie.src = name + '.mp4';
   for (const type of ['play', 'pause', 'ended']) movie.addEventListener(type, label);
   for (const target of [movie, button]) target.addEventListener('click', () => movie.paused ? play() : movie.pause());
-  // 端末で動きを減らす設定をしている人には自動で再生せず、ボタンで再生してもらう
-  if (!still) play();
+  // 1回だけの短い映像なので、動きを減らす設定の端末でも自動で再生する（止めるボタンあり）
+  play();
 }
 </script>
 </body>
