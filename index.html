@@ -34,6 +34,9 @@ header img{width:168px;height:auto}
 @media(min-width:901px){.hero video{width:auto;aspect-ratio:16/9;margin:auto;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent 9.5%,#000 15%);mask-composite:intersect}}
 .hero div{position:absolute;z-index:1;inset:auto 0 0;padding:90px max(20px,calc((100vw - 1160px)/2 + 58px)) 30px;background:linear-gradient(transparent,#0c0c0ef2 60%)}
 .hero h1{font-size:clamp(28px,3.1vw,40px);line-height:1.5}
+.hero button{position:absolute;z-index:2;right:max(20px,calc((100vw - 1160px)/2 + 58px));bottom:34px;padding:10px 20px;border:1px solid #fff9;border-radius:4px;background:#0c0c0ecc;color:#fff;font-family:inherit;font-size:15px;line-height:1.4;cursor:pointer}
+.hero button:hover{background:#333}.hero button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero video{cursor:pointer}
 .idea{background:#f3f3f2}
 .idea .in,.maker .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 6vw;padding-block:clamp(56px,8vw,104px)}
 .idea .in{grid-template-rows:auto 1fr}
@@ -76,7 +79,7 @@ h3{font-size:22px;line-height:1.5}
 .about dt{color:var(--sub)}
 footer{background:#0c0c0e;color:#fff;font-size:14px}
 footer .in{padding-block:26px}
-@media(max-width:900px){.hero{height:auto;min-height:0}.hero div{position:static;padding:26px 20px 34px;background:none}.hero h1{margin-bottom:12px}.hero video{height:auto;aspect-ratio:1/1;object-fit:cover}}
+@media(max-width:900px){.hero button{right:14px;bottom:14px}.hero{height:auto;min-height:0}.hero div{position:static;padding:26px 20px 34px;background:none}.hero h1{margin-bottom:12px}.hero video{height:auto;aspect-ratio:1/1;object-fit:cover}}
 @media(max-width:720px){
  .idea .in,.maker .in,.steps ol,.goods .list,.goods article:first-child:nth-last-child(odd){grid-template-columns:minmax(0,1fr)}
  .idea .in{grid-template-rows:none}.idea .txt{grid-row:auto}
@@ -94,6 +97,7 @@ footer .in{padding-block:26px}
   <p>「自分が欲しい」「誰かに作ってあげたい」。<wbr>Nexima（ネクシマ）は、その思いから、大企業が作らないニッチな商品を開発するブランドです。</p>
  </div>
  <video id="movie" width="1280" height="720" muted playsinline aria-label="金属でできたNeximaのロゴが現れる映像"></video>
+ <button id="play" type="button">▶ 動画を再生</button>
 </section>
 
 <section class="idea"><div class="in">
@@ -206,12 +210,18 @@ footer .in{padding-block:26px}
 <script>
 {
   const movie = document.getElementById('movie');
+  const button = document.getElementById('play');
   const name = matchMedia('(max-width: 900px)').matches ? 'images/logo-movie' : 'images/logo-movie-wide';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const label = () => button.textContent = !movie.paused ? '停止' : movie.ended ? '▶ もう一度見る' : '▶ 動画を再生';
+  const play = () => movie.play().catch(label);
   movie.poster = name + '.jpg';
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    movie.src = name + '.mp4';
-    movie.play().catch(() => movie.load());
-  }
+  movie.preload = still ? 'none' : 'auto';
+  movie.src = name + '.mp4';
+  for (const type of ['play', 'pause', 'ended']) movie.addEventListener(type, label);
+  for (const target of [movie, button]) target.addEventListener('click', () => movie.paused ? play() : movie.pause());
+  // 端末で動きを減らす設定をしている人には自動で再生せず、ボタンで再生してもらう
+  if (!still) play();
 }
 </script>
 </body>
