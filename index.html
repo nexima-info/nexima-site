@@ -47,9 +47,9 @@ h3{font-size:22px;line-height:1.5}
 .goods .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 5vw;margin-top:28px}
 .goods article img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:20px}
 .goods article>div{display:grid;gap:10px;align-content:start}
-.goods article:only-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 5vw}
-.goods article:only-child img{margin:0}
-.goods article:only-child>div{align-content:center}
+.goods article:first-child:nth-last-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 5vw}
+.goods article:first-child:nth-last-child(odd) img{margin:0}
+.goods article:first-child:nth-last-child(odd)>div{align-content:center}
 .next figure{position:relative;margin:0 0 20px}
 .goods .next img{margin:0}
 .next figcaption{position:absolute;inset:0;display:grid;place-content:center;gap:.25em;text-shadow:0 2px 10px #05202fcc;color:#fff;font-weight:700;font-size:clamp(24px,2.5vw,32px);line-height:1.4;text-align:center}
@@ -72,7 +72,7 @@ footer{background:#0c0c0e;color:#fff;font-size:14px}
 footer .in{padding-block:26px}
 @media(max-width:900px){.hero{height:auto;min-height:0}.hero div{position:static;padding:26px 20px 34px;background:none}.hero h1{margin-bottom:12px}.hero video{height:auto;aspect-ratio:1/1;object-fit:cover}}
 @media(max-width:720px){
- .idea .in,.maker .in,.steps ol,.goods .list,.goods article:only-child{grid-template-columns:minmax(0,1fr)}
+ .idea .in,.maker .in,.steps ol,.goods .list,.goods article:first-child:nth-last-child(odd){grid-template-columns:minmax(0,1fr)}
  .line img{display:none}
  .about dl div{grid-template-columns:6.5em minmax(0,1fr)}
 }
@@ -94,7 +94,7 @@ footer .in{padding-block:26px}
  <div class="txt">
   <p>欲しいのに、どこを探しても売っていない。たくさん売れる見込みがない物は、大きな会社ではなかなか商品になりません。</p>
   <p>Neximaが作るのは、そういう商品です。出発点は、ふたつあります。作り手自身の「これが欲しい」と、困っている誰かに「作ってあげたい」という思いです。</p>
-  <p>たとえば待ち時間表示板は、行きつけのかき氷屋さんのために作りました。繁盛していて、毎回の待ち時間を手書きで知らせるのに困っていたからです。</p>
+  <p>たとえば待ち時間表示板は、行きつけのかき氷店「はるかふぇ」のために作りました。夏には6時間待ちになる大繁盛店で、毎回の待ち時間を手書きで知らせるのに困っていたからです。行くなら、冬がおすすめです。</p>
   <p>暮らしの無駄を省き、ゆとりの時間を生むアイテムを、ひとつずつ商品にしていきます。</p>
  </div>
 </div></section>
@@ -111,7 +111,7 @@ footer .in{padding-block:26px}
 <section class="goods"><div class="in">
  <h2>商品</h2>
  <div class="list">
-  <!-- 商品を足すときは、下の <article> から </article> までを複製して、上に追加する。1点なら横長、2点以上なら2列に自動で並ぶ。 -->
+  <!-- 商品を足すときは、下の <article> から </article> までを複製して、上に追加する。2列に自動で並び、全部の数が奇数のときは先頭の商品が横長になる。 -->
   <article>
    <img src="images/wallet.jpg" alt="革の財布に入れたAnalogKeyのアルミカード">
    <div>
@@ -129,6 +129,15 @@ footer .in{padding-block:26px}
     <h3>型取り定規</h3>
     <p>壁などの凹凸を、連続してなぞり写せる定規です。材料を現場の形にぴったり合わせて切りたいときに、型取りの精度を高めます。</p>
     <p class="note">旧ブランド名「Maxima」で発売したアイテムです。意匠登録第1711615号。材質はMDF、全長396mm、全幅150mm。</p>
+   </div>
+  </article>
+  <article>
+   <img src="images/machijikan.jpg" alt="かき氷店の赤い戸の窓に貼った待ち時間表示板">
+   <div>
+    <p class="kind">お店の待ち時間を知らせる板</p>
+    <h3>待ち時間表示板</h3>
+    <p>円い窓に出る数字で、今の待ち時間をお客さまに知らせます。入り口の窓ガラスに貼って使う板で、かき氷店「はるかふぇ」で使われています。</p>
+    <p class="note">写真は、お店の戸の写真に表示板の写真を合成したものです。</p>
    </div>
   </article>
   <article class="next">
