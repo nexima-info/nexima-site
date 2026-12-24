@@ -48,8 +48,9 @@ h3{font-size:22px;line-height:1.5}
 .goods article:only-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 5vw}
 .goods article:only-child img{margin:0}
 .goods article:only-child>div{align-content:center}
-.next{position:relative}
-.next::before{content:"耐久試験中";position:absolute;top:16px;left:16px;background:var(--red);color:#fff;font-weight:700;font-size:15px;line-height:1;padding:9px 14px}
+.next figure{position:relative;margin:0 0 20px}
+.goods .next img{margin:0}
+.next figcaption{position:absolute;inset:0;display:grid;place-content:center;gap:.25em;background:#0006;color:#fff;font-weight:700;font-size:clamp(24px,2.5vw,32px);line-height:1.4;text-align:center}
 .kind{color:var(--sub)}
 .note{font-size:13px;line-height:1.7;color:var(--sub);margin-top:16px}
 .maker{background:#0c0c0e;color:#fff}
@@ -127,7 +128,7 @@ footer .in{padding-block:26px}
    </div>
   </article>
   <article class="next">
-   <img src="images/next-bath.jpg" alt="水滴のついた浴室のタイル（イメージ）">
+   <figure><img src="images/next-bath.jpg" alt="水滴のついた浴室のタイル（イメージ）"><figcaption><span>意匠登録完了</span><span>耐久試験中</span></figcaption></figure>
    <div>
     <p class="kind">次の商品</p>
     <h3>浴室をすっきりさせる道具</h3>
@@ -136,7 +137,7 @@ footer .in{padding-block:26px}
    </div>
   </article>
   <article class="next">
-   <img src="images/next-body.jpg" alt="やわらかな曲線の重なり（イメージ）">
+   <figure><img src="images/next-body.jpg" alt="やわらかな曲線の重なり（イメージ）"><figcaption><span>意匠登録完了</span><span>耐久試験中</span></figcaption></figure>
    <div>
     <p class="kind">次の商品</p>
     <h3>自分の体をいたわる道具</h3>
