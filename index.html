@@ -81,7 +81,7 @@ h3{font-size:22px;line-height:1.5}
 .about dt{color:var(--sub)}
 footer{background:#0c0c0e;color:#fff;font-size:14px}
 footer .in{padding-block:26px}
-@media(max-width:900px){.controls{right:14px;bottom:14px}.hero{height:auto;min-height:0}.hero div{position:static;padding:26px 20px 34px;background:none}.hero h1{margin-bottom:12px}.hero video{height:auto;aspect-ratio:1/1;object-fit:cover}}
+@media(max-width:900px){.hero{display:flex;flex-direction:column;height:auto;min-height:0}.hero video{order:-1;height:auto;aspect-ratio:4/5;max-height:72svh;object-fit:cover;object-position:50% 34%}.hero div{position:relative;margin-top:-100px;padding:84px 20px 82px;background:linear-gradient(transparent,#0c0c0e 90px)}.hero h1{margin-bottom:8px}.controls{right:auto;left:20px;bottom:24px}}
 @media(max-width:720px){
  .idea .in,.maker .in,.steps ol,.goods .list,.goods article:first-child:nth-last-child(odd){grid-template-columns:minmax(0,1fr)}
  .idea .in{grid-template-rows:none}.idea .txt{grid-row:auto}
@@ -214,7 +214,7 @@ footer .in{padding-block:26px}
   const movie = document.getElementById('movie');
   const button = document.getElementById('play');
   const sound = document.getElementById('sound');
-  const name = matchMedia('(max-width: 900px)').matches ? 'images/logo-movie' : 'images/logo-movie-wide';
+  const name = matchMedia('(max-width: 900px)').matches ? 'images/logo-movie-tall' : 'images/logo-movie-wide';
   const label = () => {
     button.textContent = !movie.paused ? '停止' : movie.ended ? '▶ もう一度見る' : '▶ 動画を再生';
     sound.textContent = movie.muted ? '♪ 音を出す' : '♪ 音を消す';
