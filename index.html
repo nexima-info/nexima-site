@@ -36,6 +36,11 @@ header img{width:168px;height:auto}
 .hero h1{font-size:clamp(28px,3.1vw,40px);line-height:1.5}
 .idea{background:#f3f3f2}
 .idea .in,.maker .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 6vw;padding-block:clamp(56px,8vw,104px)}
+.idea .in{grid-template-rows:auto 1fr}
+.idea .txt{grid-row:span 2}
+.idea figure{margin:0}
+.idea img{height:auto}
+.idea figcaption{font-size:13px;color:var(--sub);margin-top:8px}
 .txt{display:grid;gap:1.2em;align-content:start}
 h3{font-size:22px;line-height:1.5}
 .soon{font-weight:700;color:var(--red)}
@@ -74,6 +79,7 @@ footer .in{padding-block:26px}
 @media(max-width:900px){.hero{height:auto;min-height:0}.hero div{position:static;padding:26px 20px 34px;background:none}.hero h1{margin-bottom:12px}.hero video{height:auto;aspect-ratio:1/1;object-fit:cover}}
 @media(max-width:720px){
  .idea .in,.maker .in,.steps ol,.goods .list,.goods article:first-child:nth-last-child(odd){grid-template-columns:minmax(0,1fr)}
+ .idea .in{grid-template-rows:none}.idea .txt{grid-row:auto}
  .line img{display:none}
  .about dl div{grid-template-columns:6.5em minmax(0,1fr)}
 }
@@ -95,10 +101,11 @@ footer .in{padding-block:26px}
  <div class="txt">
   <p>欲しいのに、どこを探しても売っていない。たくさん売れる見込みがない物は、大きな会社ではなかなか商品になりません。</p>
   <p>Neximaが作るのは、そういう商品です。出発点は、ふたつあります。作り手自身の「これが欲しい」と、困っている誰かに「作ってあげたい」という思いです。</p>
-  <p>たとえば型取り定規は、車をキャンピングカーにカスタムしたときに、自分が欲しくて作りました。</p>
+  <p>たとえば型取り定規は、フルサイズバンの荷室にソファー兼ベッドを作ったとき、型取りに苦労したことから思いつきました。</p>
   <p>待ち時間表示板は、行きつけのかき氷店、はるかふぇさんのために作りました。夏には6時間待ちになる大繁盛店で、毎回の待ち時間を手書きで知らせるのに困っていたからです。</p>
   <p>暮らしの無駄を省き、ゆとりの時間を生むアイテムを、ひとつずつ商品にしていきます。</p>
  </div>
+ <figure><img src="images/van.jpg" width="1200" height="675" alt="車内の壁の形に合わせて板を切った、バンの荷室のソファー兼ベッド"><figcaption>型取り定規のきっかけになったソファー兼ベッド</figcaption></figure>
 </div></section>
 
 <section class="steps"><div class="in">
@@ -129,7 +136,7 @@ footer .in{padding-block:26px}
    <div>
     <p class="kind">壁の凹凸を写し取る定規</p>
     <h3>型取り定規</h3>
-    <p>壁などの凹凸を、連続してなぞり写せる定規です。材料を現場の形にぴったり合わせて切りたいときに、型取りの精度を高めます。車をキャンピングカーにカスタムしたときに、自分が欲しくて作りました。</p>
+    <p>壁などの凹凸を、連続してなぞり写せる定規です。材料を現場の形にぴったり合わせて切りたいときに、型取りの精度を高めます。フルサイズバンの荷室にソファー兼ベッドを作ったとき、型取りに苦労したことから思いついた商品です。</p>
     <p class="note">旧ブランド名「Maxima」で発売したアイテムです。意匠登録済み。材質はMDF、全長396mm、全幅150mm。</p>
    </div>
   </article>
