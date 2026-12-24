@@ -34,7 +34,8 @@ header img{width:168px;height:auto}
 @media(min-width:901px){.hero video{width:auto;aspect-ratio:16/9;margin:auto;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent 9.5%,#000 15%);mask-composite:intersect}}
 .hero div{position:absolute;z-index:1;inset:auto 0 0;padding:90px max(20px,calc((100vw - 1160px)/2 + 58px)) 30px;background:linear-gradient(transparent,#0c0c0ef2 60%)}
 .hero h1{font-size:clamp(28px,3.1vw,40px);line-height:1.5}
-.hero button{position:absolute;z-index:2;right:max(20px,calc((100vw - 1160px)/2 + 58px));bottom:34px;padding:10px 20px;border:1px solid #fff9;border-radius:4px;background:#0c0c0ecc;color:#fff;font-family:inherit;font-size:15px;line-height:1.4;cursor:pointer}
+.controls{position:absolute;z-index:2;right:max(20px,calc((100vw - 1160px)/2 + 58px));bottom:34px;display:flex;gap:10px}
+.hero button{padding:10px 20px;border:1px solid #fff9;border-radius:4px;background:#0c0c0ecc;color:#fff;font-family:inherit;font-size:15px;line-height:1.4;cursor:pointer}
 .hero button:hover{background:#333}.hero button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .hero video{cursor:pointer}
 .idea{background:#f3f3f2}
@@ -79,7 +80,7 @@ h3{font-size:22px;line-height:1.5}
 .about dt{color:var(--sub)}
 footer{background:#0c0c0e;color:#fff;font-size:14px}
 footer .in{padding-block:26px}
-@media(max-width:900px){.hero button{right:14px;bottom:14px}.hero{height:auto;min-height:0}.hero div{position:static;padding:26px 20px 34px;background:none}.hero h1{margin-bottom:12px}.hero video{height:auto;aspect-ratio:1/1;object-fit:cover}}
+@media(max-width:900px){.controls{right:14px;bottom:14px}.hero{height:auto;min-height:0}.hero div{position:static;padding:26px 20px 34px;background:none}.hero h1{margin-bottom:12px}.hero video{height:auto;aspect-ratio:1/1;object-fit:cover}}
 @media(max-width:720px){
  .idea .in,.maker .in,.steps ol,.goods .list,.goods article:first-child:nth-last-child(odd){grid-template-columns:minmax(0,1fr)}
  .idea .in{grid-template-rows:none}.idea .txt{grid-row:auto}
@@ -96,8 +97,8 @@ footer .in{padding-block:26px}
   <h1>「あったらいいな」を、<wbr>形に。</h1>
   <p>「自分が欲しい」「誰かに作ってあげたい」。<wbr>Nexima（ネクシマ）は、その思いから、大企業が作らないニッチな商品を開発するブランドです。</p>
  </div>
- <video id="movie" width="1280" height="720" muted playsinline aria-label="金属でできたNeximaのロゴが現れる映像"></video>
- <button id="play" type="button">▶ 動画を再生</button>
+ <video id="movie" width="1280" height="720" autoplay muted playsinline aria-label="金属でできたNeximaのロゴが現れる映像"></video>
+ <p class="controls"><button id="play" type="button">▶ 動画を再生</button><button id="sound" type="button">♪ 音を出す</button></p>
 </section>
 
 <section class="idea"><div class="in">
@@ -211,13 +212,22 @@ footer .in{padding-block:26px}
 {
   const movie = document.getElementById('movie');
   const button = document.getElementById('play');
+  const sound = document.getElementById('sound');
   const name = matchMedia('(max-width: 900px)').matches ? 'images/logo-movie' : 'images/logo-movie-wide';
-  const label = () => button.textContent = !movie.paused ? '停止' : movie.ended ? '▶ もう一度見る' : '▶ 動画を再生';
+  const label = () => {
+    button.textContent = !movie.paused ? '停止' : movie.ended ? '▶ もう一度見る' : '▶ 動画を再生';
+    sound.textContent = movie.muted ? '♪ 音を出す' : '♪ 音を消す';
+  };
   const play = () => movie.play().catch(label);
   movie.poster = name + '.jpg';
-  movie.src = name + '.mp4';
-  for (const type of ['play', 'pause', 'ended']) movie.addEventListener(type, label);
+  movie.src = name + '-sound.mp4';
+  for (const type of ['play', 'pause', 'ended', 'volumechange']) movie.addEventListener(type, label);
   for (const target of [movie, button]) target.addEventListener('click', () => movie.paused ? play() : movie.pause());
+  // 音つきの自動再生はブラウザに止められるので、最初は消音。ボタンを押したら最初から音つきで流す
+  sound.addEventListener('click', () => {
+    movie.muted = !movie.muted;
+    if (!movie.muted) { movie.currentTime = 0; play(); }
+  });
   // 1回だけの短い映像なので、動きを減らす設定の端末でも自動で再生する（止めるボタンあり）
   play();
 }
