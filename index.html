@@ -37,6 +37,7 @@ header img{width:168px;height:auto}
 .controls{position:absolute;z-index:2;right:max(20px,calc((100vw - 1160px)/2 + 58px));bottom:34px;display:flex;gap:10px}
 .hero button{padding:10px 20px;border:1px solid #fff9;border-radius:4px;background:#0c0c0ecc;color:#fff;font-family:inherit;font-size:15px;line-height:1.4;cursor:pointer}
 .hero button:hover{background:#333}.hero button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero #sound{background:#fff;color:#111;font-weight:700}.hero #sound:hover{background:#ddd}
 .hero video{cursor:pointer}
 .idea{background:#f3f3f2}
 .idea .in,.maker .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 6vw;padding-block:clamp(56px,8vw,104px)}
@@ -97,7 +98,7 @@ footer .in{padding-block:26px}
   <h1>「あったらいいな」を、<wbr>形に。</h1>
   <p>「自分が欲しい」「誰かに作ってあげたい」。<wbr>Nexima（ネクシマ）は、その思いから、大企業が作らないニッチな商品を開発するブランドです。</p>
  </div>
- <video id="movie" width="1280" height="720" autoplay muted playsinline aria-label="金属でできたNeximaのロゴが現れる映像"></video>
+ <video id="movie" width="1280" height="720" muted playsinline aria-label="金属でできたNeximaのロゴが現れる映像"></video>
  <p class="controls"><button id="play" type="button">▶ 動画を再生</button><button id="sound" type="button">♪ 音を出す</button></p>
 </section>
 
@@ -223,13 +224,14 @@ footer .in{padding-block:26px}
   movie.src = name + '-sound.mp4';
   for (const type of ['play', 'pause', 'ended', 'volumechange']) movie.addEventListener(type, label);
   for (const target of [movie, button]) target.addEventListener('click', () => movie.paused ? play() : movie.pause());
-  // 音つきの自動再生はブラウザに止められるので、最初は消音。ボタンを押したら最初から音つきで流す
   sound.addEventListener('click', () => {
     movie.muted = !movie.muted;
     if (!movie.muted) { movie.currentTime = 0; play(); }
   });
-  // 1回だけの短い映像なので、動きを減らす設定の端末でも自動で再生する（止めるボタンあり）
-  play();
+  // まず音つきで自動再生し、ブラウザに止められたら消音で再生する。
+  // 1回だけの短い映像なので、動きを減らす設定の端末でも再生する（止めるボタンあり）
+  movie.muted = false;
+  movie.play().catch(() => { movie.muted = true; play(); });
 }
 </script>
 </body>
