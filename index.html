@@ -231,7 +231,20 @@ footer .in{padding-block:26px}
   // まず音つきで自動再生し、ブラウザに止められたら消音で再生する。
   // 1回だけの短い映像なので、動きを減らす設定の端末でも再生する（止めるボタンあり）
   movie.muted = false;
-  movie.play().catch(() => { movie.muted = true; play(); });
+  movie.play().catch(() => {
+    movie.muted = true;
+    // iPhoneの低電力モードなどで消音の再生も止められたら、最初に画面へ触れたときに再生する
+    movie.play().catch(() => {
+      label();
+      document.addEventListener('touchend', e => { if (!e.target.closest('.hero, a')) play(); }, { once: true });
+    });
+  });
+  // 1時間以上たって戻ってきたタブは読み込み直し、古い内容が残らないようにする
+  let left = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) left = Date.now();
+    else if (left && Date.now() - left > 3600000) location.reload();
+  });
 }
 </script>
 </body>
