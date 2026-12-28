@@ -81,6 +81,8 @@ details[open] summary::after{margin-top:6px;transform:rotate(225deg)}
 .end{padding-block:28px 36px;display:grid;gap:12px}
 footer{background:linear-gradient(#05202f59,#05202f59),#0d3a56 url(images/next.jpg) center/cover;color:#fff;font-size:14px}
 footer .in{padding-block:24px}
+footer .note{margin:10px 0 0;max-width:none;font-size:12px;line-height:1.7;color:#ffffffd9}
+footer .note a{color:inherit;text-decoration:underline}
 @media(max-width:720px){.top .in{grid-template-columns:minmax(0,1fr);padding-block:28px}.top img{aspect-ratio:16/9}}
 /* スマホだけ、画面の下にLINEのボタンを出す。ページ内のLINEのボタンが見えている間は隠す */
 .linebar{display:none}
@@ -92,6 +94,14 @@ footer .in{padding-block:24px}
 }
 @media(prefers-reduced-motion:reduce){.linebar{transition:none}}
 </style>
+<!-- アクセス解析（Microsoft Clarity） -->
+<script>
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "1003e1utoow");
+</script>
 </head>
 <body>
 <header><div class="in"><a href="https://nexima.net/"><img src="images/logo.jpg" width="594" height="136" alt="Nexima トップページへ"></a></div></header>
@@ -239,7 +249,9 @@ footer .in{padding-block:24px}
  <p><a href="https://nexima.net/">Neximaのトップページへ</a></p>
 </div>
 </main>
-<footer><div class="in">© 2026 Nexima／槇島設計</div></footer>
+<footer><div class="in">© 2026 Nexima／槇島設計
+<p class="note">このサイトでは、使いやすさの改善のため、アクセス解析ツール「Microsoft Clarity」を利用しています。Cookieなどにより、ページの閲覧やクリックなどの情報が記録され、Microsoftに送信されます。詳しくは<a href="https://www.microsoft.com/privacy/privacystatement">Microsoftのプライバシーに関する声明</a>をご覧ください。</p>
+</div></footer>
 <p class="linebar"><a class="btn" href="https://lin.ee/XggnMZh">発売のお知らせをLINEで受け取る</a></p>
 <script>
 // ページ内のLINEのボタンや、動画の操作ボタンが見えている間は、画面の下のボタンを隠す（重なりを防ぐ）
