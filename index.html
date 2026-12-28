@@ -55,7 +55,8 @@ h3{font-size:22px;line-height:1.5}
 .steps h3{margin-bottom:8px}
 .goods{border-top:1px solid var(--line)}
 .goods .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 5vw;margin-top:28px}
-.goods article img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:20px}
+.goods article video{display:block;height:auto;cursor:pointer}
+.goods article img,.goods article video{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:20px}
 .goods article>div{display:grid;gap:10px;align-content:start}
 .goods article:first-child:nth-last-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 5vw}
 .goods article:first-child:nth-last-child(odd) img{margin:0}
@@ -171,7 +172,7 @@ footer .note a{color:inherit;text-decoration:underline}
    </div>
   </article>
   <article>
-   <img src="images/waitboard.jpg" alt="かき氷店はるかふぇさんののれんと、赤い戸の窓に貼った待ち時間表示板">
+   <video id="waitboard" src="images/waitboard.mp4" poster="images/waitboard-poster.jpg" width="1200" height="900" muted loop playsinline preload="none" tabindex="0" role="button" title="押すと止まり、もう一度押すと動きます" aria-label="かき氷店はるかふぇさんの入り口に貼った待ち時間表示板の動画。窓の数字が順に変わる。押すと停止、もう一度押すと再生"></video>
    <div>
     <p class="kind">お店の待ち時間を知らせる板</p>
     <h3>待ち時間表示板</h3>
@@ -282,6 +283,21 @@ footer .note a{color:inherit;text-decoration:underline}
     if (document.hidden) left = Date.now();
     else if (left && Date.now() - left > 3600000) location.reload();
   });
+}
+</script>
+<script>
+// 待ち時間表示板の動画：画面に見えている間だけ、音なしで繰り返す。押すと止まり、もう一度押すと動く
+{
+  const board = document.getElementById('waitboard');
+  let seen = false, stopped = false;
+  const update = () => { if (seen && !stopped) board.play().catch(() => {}); else board.pause(); };
+  const toggle = () => { stopped = !board.paused; update(); };
+  board.muted = true;
+  new IntersectionObserver(list => { seen = list.at(-1).isIntersecting; update(); }, { threshold: .25 }).observe(board);
+  board.addEventListener('click', toggle);
+  board.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  // 省電力などで自動再生を止められた端末では、次に画面へ触れたときに再生する
+  document.addEventListener('touchend', e => { if (e.target !== board && board.paused) update(); });
 }
 </script>
 </body>
