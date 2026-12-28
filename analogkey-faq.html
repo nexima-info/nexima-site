@@ -73,6 +73,13 @@ details[open] summary::after{margin-top:6px;transform:rotate(225deg)}
 .katsuyo li img{display:block;width:100%;height:auto;margin-bottom:10px}
 .katsuyo .poster{width:100%;max-width:460px}
 .katsuyo li strong{display:block;font-size:18px;line-height:1.5}
+.no{display:inline-block;width:1.6em;height:1.6em;margin-right:.5em;border-radius:50%;background:var(--red);color:#fff;font-size:.9em;line-height:1.6;text-align:center}
+.katsuyo .conv{grid-template-columns:repeat(5,1fr);gap:6px;background:#96297a;color:#fff;padding:10px;max-width:560px}
+.katsuyo .conv li{border:0;padding:6px 0;text-align:center;font-size:17px;line-height:1.4;white-space:nowrap}
+.conv b{font:700 23px/1.4 Consolas,Menlo,monospace}
+.katsuyo .conv li:nth-child(-n+2){background:#fff3a8;color:var(--ink)}
+.ex,.warn{font-weight:700;text-wrap:balance;word-break:auto-phrase}
+.warn{color:var(--red)}
 .poster{display:block;aspect-ratio:16/9}
 .poster img,.poster iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
 .more{background:#f3f3f2}
@@ -213,6 +220,23 @@ footer .note a{color:inherit;text-decoration:underline}
  <p class="note">NFCの読み取りは、すべてのスマホでの動作を保証するものではありません。</p>
 </div></details>
 
+</div></section>
+
+<section class="katsuyo ura" id="ura"><div class="in">
+ <h2>パスワード生成カードの裏面</h2>
+ <p>パスワード作りを助ける早見表と、持ち歩くと便利な機能を入れました。</p>
+ <img src="images/card-back.jpg" width="1200" height="692" loading="lazy" alt="パスワード生成カードの裏面。1番は数字変換早見表、2番はMEMO欄で緊急連絡先と車のナンバーの記入例、3番は上と下の定規、4番は元号早見表">
+ <h3><span class="no">1</span>数字変換早見表</h3>
+ <p>URLが数字で始まるサイトは、この表で数字を英字に替えて読みます。</p>
+ <ul class="conv" aria-label="数字変換早見表"><li><b>1</b>→<b>a</b></li><li><b>2</b>→<b>d</b></li><li><b>3</b>→<b>g</b></li><li><b>4</b>→<b>k</b></li><li><b>5</b>→<b>m</b></li><li><b>6</b>→<b>p</b></li><li><b>7</b>→<b>s</b></li><li><b>8</b>→<b>u</b></li><li><b>9</b>→<b>w</b></li><li><b>0</b>→<b>z</b></li></ul>
+ <p class="ex">例：URLの頭が「12」なら、「ad」の2文字で読みます。</p>
+ <h3><span class="no">2</span>MEMO欄</h3>
+ <p>緊急連絡先や車のナンバーなどを書いておけます。油性マーカーで書き込めて、アルコールで拭き取れば、繰り返し使えます。</p>
+ <p class="warn">合言葉やパスワードは書かないでください。</p>
+ <ul>
+  <li><strong><span class="no">3</span>定規</strong>上はミリ、下はインチです。ちょっとした長さを測れます。</li>
+  <li><strong><span class="no">4</span>元号早見表</strong>明治から令和までの、元年の西暦が分かります。</li>
+ </ul>
 </div></section>
 
 <!-- 使い方ガイドの「NFCカードの活用方法」（katsuyo.html）と同じ内容。片方を直したら、もう片方も直す。 -->
