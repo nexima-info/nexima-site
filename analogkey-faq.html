@@ -88,6 +88,15 @@ details[open] summary::after{margin-top:6px;transform:rotate(225deg)}
 .more h2{font-size:24px}
 .btn{display:inline-block;background:#067a3b;color:#fff;font-weight:700;text-decoration:none;padding:13px 28px;border-radius:4px}
 .btn:hover{background:#05602f}
+/* 動画：表紙を押すと、その場で再生リストを再生する */
+.movie{display:grid;gap:8px}
+.movie h3,.movie h4{margin:0;font-size:18px;line-height:1.5}
+.movie .note{margin:0}
+.play{position:relative}
+.play::after{content:"";position:absolute;inset:0;margin:auto;width:76px;height:54px;border-radius:14px;background:#c8102e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/34px no-repeat;box-shadow:0 2px 12px #0008}
+.play:hover::after{background-color:#a50d26}
+.lead .movie{max-width:640px;margin-top:10px}
+.lead .movie h3{margin:0;font-size:20px}
 .end{padding-block:28px 36px;display:grid;gap:12px}
 footer{background:linear-gradient(#05202f59,#05202f59),#0d3a56 url(images/next.jpg) center/cover;color:#fff;font-size:14px}
 footer .in{padding-block:24px}
@@ -131,6 +140,13 @@ footer .note a{color:inherit;text-decoration:underline}
  <h2>最小限の手間で、<wbr>情報漏洩に備える。</h2>
  <p>企業からの情報漏洩は、個人の力では止められません。けれども、パスワードの使い回しをやめれば、被害の広がりは抑えられます。</p>
  <p><strong>カードを見て、合言葉を足すだけ。</strong>AnalogKeyは、その備えを無理なく続けるためのカードです。</p>
+ <div class="movie" id="movie-analogkey">
+  <h3>▶ 動画で見る<span>（1分20秒）</span></h3>
+  <a class="poster play" href="https://www.youtube.com/watch?v=U6vWP0zMECw&amp;list=PLNb1ca1P7OmA" data-src="U6vWP0zMECw?list=PLNb1ca1P7OmA" data-title="AnalogKeyの紹介動画"><img src="images/movie-poster.jpg" width="1280" height="720" loading="lazy" alt="AnalogKeyの紹介動画「あなたもパスワード使い回していませんか？」。ここを押すと再生します"></a>
+  <p class="note">続けて、使い方とNFC合言葉カードの動画も見られます。再生できないときは、<a href="https://www.youtube.com/watch?v=U6vWP0zMECw&amp;list=PLNb1ca1P7OmA" target="_blank" rel="noopener">YouTubeで見る</a></p>
+ </div>
+ <p class="cta"><a class="btn" href="https://lin.ee/Y6qWfrw">LINE登録で、限定クーポンを受け取る</a></p>
+ <p class="note">発売開始の日に、LINE登録者限定のお得なクーポンをお届けします。</p>
  <h3>あなただけの合言葉で、<wbr>あなただけのパスワードに。</h3>
  <p>パスワード生成カードから導かれる8文字に、自分で決めた合言葉を足して完成します。</p>
  <div class="make"><span>カードの8文字<strong>byk1Rbhm</strong></span><i>＋</i><span class="w">自分で決めた合言葉<strong>Sakura5!</strong></span></div>
@@ -263,12 +279,10 @@ footer .note a{color:inherit;text-decoration:underline}
  </ul>
  <p class="note">タッチして使うには、NFCに対応したスマホが必要です。登録した内容は、カードにタッチした人なら誰でも見られます。合言葉やパスワードは登録しないでください。</p>
  <h3>動画でくわしく見る（約2分半）</h3>
- <a class="poster" href="https://www.youtube.com/watch?v=D9EMM-PsQRQ" data-video="D9EMM-PsQRQ"><img src="images/wood-poster.jpg" width="1200" height="675" alt="NFCカードの活用方法の動画。ここを押すと再生します"></a>
+ <a class="poster" href="https://www.youtube.com/watch?v=D9EMM-PsQRQ" data-src="D9EMM-PsQRQ" data-title="NFCカードの活用方法の動画"><img src="images/wood-poster.jpg" width="1200" height="675" alt="NFCカードの活用方法の動画。ここを押すと再生します"></a>
 </div></section>
 
 <section class="more"><div class="in">
- <h2>使い方を、<wbr>動画で見る</h2>
- <p><a href="https://youtu.be/U6vWP0zMECw">AnalogKeyの使い方（1分20秒・YouTube）</a></p>
  <h2>ほかのご質問は、<wbr>LINEで</h2>
  <p>公式LINEのトークからお送りください。</p>
  <a class="btn" href="https://lin.ee/Y6qWfrw">公式LINEを友だち追加</a>
@@ -301,17 +315,36 @@ footer .note a{color:inherit;text-decoration:underline}
     const q = location.hash && document.getElementById(location.hash.slice(1));
     if (q && q.tagName === 'DETAILS') { q.open = true; q.scrollIntoView(); }
   };
-  // サイト上では、動画をページの中で再生する（下書きの確認画面では YouTube が開く）
-  const poster = document.querySelector('.poster');
-  if (location.hostname.endsWith('nexima.net')) poster.addEventListener('click', e => {
-    e.preventDefault();
-    const box = document.createElement('div');
-    box.className = 'poster';
-    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${poster.dataset.video}?autoplay=1&playsinline=1&rel=0" title="NFCカードの活用方法の動画" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
-    poster.replaceWith(box);
-  });
   addEventListener('hashchange', show);
   show();
+}
+</script>
+<script>
+// 動画の表紙を押したら、YouTubeへ移動せずに、その場で再生する（下書きの確認画面では YouTube が開く）
+if (location.hostname.endsWith('nexima.net')) {
+  let playing = null;
+  for (const poster of document.querySelectorAll('.poster')) poster.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    // 音が重ならないよう、ほかの動画は止める
+    if (playing) playing.box.replaceWith(playing.poster);
+    for (const v of document.querySelectorAll('video')) if (!v.muted) v.pause();
+    const box = document.createElement('div');
+    const frame = document.createElement('iframe');
+    const src = new URL('https://www.youtube-nocookie.com/embed/' + poster.dataset.src);
+    for (const k of ['autoplay', 'playsinline']) src.searchParams.set(k, 1);
+    src.searchParams.set('rel', 0);
+    box.className = 'poster';
+    frame.src = src;
+    frame.title = poster.dataset.title;
+    frame.allow = 'autoplay; encrypted-media; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.append(frame);
+    poster.replaceWith(box);
+    playing = { box, poster };
+    frame.focus();
+  });
 }
 </script>
 </body>
