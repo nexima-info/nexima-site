@@ -89,6 +89,8 @@ details[open] summary::after{margin-top:6px;transform:rotate(225deg)}
 .katsuyo ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 32px}
 .katsuyo li{border-top:1px solid var(--line);padding:14px 0}
 .katsuyo li img{display:block;width:100%;height:auto;margin-bottom:10px}
+/* 直書きの例の真下に、テープの例を置く（パソコンの2列でも横に並べない） */
+@media(min-width:747px){.pair li:nth-child(1){grid-area:1/1}.pair li:nth-child(2){grid-area:2/1}.pair li:nth-child(3){grid-area:1/2}.pair li:nth-child(4){grid-area:2/2}}
 .katsuyo .poster{width:100%;max-width:460px}
 .katsuyo li strong{display:block;font-size:18px;line-height:1.5}
 .no{display:inline-block;width:1.6em;height:1.6em;margin-right:.5em;border-radius:50%;background:var(--red);color:#fff;font-size:.9em;line-height:1.6;text-align:center}
@@ -206,8 +208,10 @@ footer .note a{color:inherit;text-decoration:underline}
   <p>以前の番号のカードも、Neximaが製作を続けているかぎり、ご注文を受けてお作りします。お届けまで、お時間をいただく場合があります。</p>
   <p>届いたら、カード左上の「Ver」の番号を、NFC合言葉カードにも書いておいてください。<br>買い直すときは、この番号でご注文いただけます。</p>
   <figure class="wood">
+   <img src="images/use-write.jpg?v=3" width="960" height="540" loading="lazy" alt="木製のNFC合言葉カードの左上に、鉛筆でVer1と書いた例">
+   <figcaption class="note">左上に、鉛筆で「Ver1」と書いた例です。</figcaption>
    <img src="images/use-tape.jpg?v=2" width="960" height="540" loading="lazy" alt="木製のNFC合言葉カードの左上に、ベージュのマスキングテープを貼り、黒い油性ペンでVer1と書いた例">
-   <figcaption class="note">左上に「Ver1」と書いた例です。鉛筆で、カードに直に書いてもかまいません。</figcaption>
+   <figcaption class="note">直に書きたくない方や、鉛筆の文字が見づらい方は、マスキングテープに黒の油性ペンで書いて貼ることもできます。</figcaption>
   </figure>
   <p>新しいカードに今の合言葉を足せば、これまでと同じパスワードを作れます。<br>サイトごとにパスワードを変え直す必要はありません。</p>
  </section>
@@ -315,9 +319,9 @@ footer .note a{color:inherit;text-decoration:underline}
  <h2>NFCカードの活用方法</h2>
  <p>木製のNFC合言葉カードは、合言葉の保管のほかにも使えます。</p>
  <h3>そのままで、できること</h3>
- <ul>
+ <ul class="pair">
   <li><img src="images/use-write.jpg?v=3" width="960" height="540" loading="lazy" alt="木製のNFC合言葉カードに、合言葉を書いた例。左上にVer1、1段目はマスの右にSakura5!、2段目はマスの左にSumire8#"><strong>合言葉を書いて保管する</strong>パスワード生成カードと一緒に持ち歩かず、ご自宅に置いてください。</li>
-  <li><img src="images/use-tape.jpg?v=2" width="960" height="540" loading="lazy" alt="ベージュのマスキングテープに黒い油性ペンで合言葉を書き、カードに貼った例。左上にVer1、1段目はマスの右にSakura5!、2段目はマスの左にSumire8#"><strong>テープに書いて、読みやすくする</strong>カードに直に文字を書きたくない場合は、このような使い方もあります。マスキングテープに黒の油性ペンで合言葉を書いてから、カードに貼ります。幅15mm、長さ2.5cmほどが合います。</li>
+  <li><img src="images/use-tape.jpg?v=2" width="960" height="540" loading="lazy" alt="ベージュのマスキングテープに黒い油性ペンで合言葉を書き、カードに貼った例。左上にVer1、1段目はマスの右にSakura5!、2段目はマスの左にSumire8#"><strong>テープに書いて、読みやすくする</strong>カードに直に書きたくない方や、鉛筆の文字が見づらい方には、このような使い方もあります。マスキングテープに黒の油性ペンで合言葉を書いてから、カードに貼ります。幅15mm、長さ2.5cmほどが合います。</li>
   <li><img src="images/use-guide.jpg" width="960" height="540" loading="lazy" alt="カードとスマホを持つ女性。スマホに使い方の動画が出ている"><strong>使い方ガイドを開く</strong>スマホでタッチすると、使い方のガイドが開きます。</li>
   <li><img src="images/use-memo.jpg?v=2" width="960" height="540" loading="lazy" alt="カードの表面に書いたメモの例。○○銀行は2段目、□□役所は小文字だけ、など"><strong>表面にメモを書く</strong>別のルールで作ったサイトの名前と、そのルールを書き留めておけます。</li>
  </ul>
