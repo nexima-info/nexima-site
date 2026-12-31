@@ -23,8 +23,9 @@ body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.95 "Zen Kaku Goth
 img{display:block;max-width:100%}
 h1,h2,h3,p,dl,dd{margin:0}
 p{text-wrap:pretty}
+.nb{display:inline-block}
 .hero p{text-wrap:balance}
-h1,h2,h3{font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{text-wrap:balance;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
 h2{font-size:clamp(25px,3.2vw,36px);line-height:1.5}
 .in{max-width:1160px;margin:auto;padding-inline:clamp(20px,5vw,58px)}
 header .in{padding-block:22px}
@@ -121,7 +122,7 @@ footer .note a{color:inherit;text-decoration:underline}
 <main>
 <section class="hero">
  <div>
-  <h1>「あったらいいな」を、<wbr>形に。</h1>
+  <h1><span class="nb">「あったらいいな」を、</span><wbr>形に。</h1>
   <p>「自分が欲しい」「誰かに作ってあげたい」。<wbr>Nexima（ネクシマ）は、その思いから、大企業が作らないニッチな商品を開発するブランドです。</p>
  </div>
  <video id="movie" width="1280" height="720" muted playsinline aria-label="金属でできたNeximaのロゴが現れる映像"></video>
@@ -134,14 +135,14 @@ footer .note a{color:inherit;text-decoration:underline}
   <p>欲しいのに、どこを探しても売っていない。たくさん売れる見込みがない物は、大きな会社ではなかなか商品になりません。</p>
   <p>Neximaが作るのは、そういう商品です。出発点は、ふたつあります。作り手自身の「これが欲しい」と、困っている誰かに「作ってあげたい」という思いです。</p>
   <p>たとえば型取り定規は、愛車のバンの荷室をキャンピング仕様にしたときに生まれました。車内の曲がった壁に合わせて板を切るには、形を写し取る定規が必要です。ところが、探しても市販されていない。それなら自分で、と設計して作りました。</p>
-  <p>待ち時間表示板は、行きつけのかき氷店、はるかふぇさんのために作りました。夏には6時間待ちになる大繁盛店で、毎回の待ち時間を手書きで知らせるのに困っていたからです。</p>
+  <p>待ち時間表示板は、行きつけのかき氷店、<span class="nb">はるかふぇさんの</span>ために作りました。夏には6時間待ちになる大繁盛店で、毎回の待ち時間を手書きで知らせるのに困っていたからです。</p>
   <p>暮らしの無駄を省き、ゆとりの時間を生むアイテムを、ひとつずつ商品にしていきます。</p>
  </div>
  <figure><img src="images/van-camp.jpg?v=2" width="1280" height="960" alt="キャンピング仕様にしたバンの荷室のイラスト。壁の形に合わせて切った木の台に、毛布やランタンが置いてある"><figcaption>型取り定規のきっかけになった、愛車のバンの荷室（イラスト）</figcaption></figure>
 </div></section>
 
 <section class="steps"><div class="in">
- <h2>「あったらいいな」が、<wbr>商品になるまで。</h2>
+ <h2><span class="nb">「あったらいいな」が、</span><wbr>商品になるまで。</h2>
  <ol>
   <li><h3>見つける</h3><p>自分の暮らしの不便や、身近な人の困りごとから、まだ売られていない物を考えます。</p></li>
   <li><h3>試す</h3><p>試作して、実際に使って確かめます。納得できるまで作り直します。</p></li>
@@ -187,7 +188,7 @@ footer .note a{color:inherit;text-decoration:underline}
    <div>
     <p class="kind">お店の待ち時間を知らせる板</p>
     <h3>待ち時間表示板<wbr><span class="reg">【意匠登録済み】</span></h3>
-    <p>円い窓に出る数字で、今の待ち時間をお客さまに知らせます。入り口の窓ガラスに貼って使う板で、かき氷店、はるかふぇさんにお使いいただいています。</p>
+    <p>円い窓に出る数字で、今の待ち時間をお客さまに知らせます。入り口の窓ガラスに貼って使う板で、かき氷店、<span class="nb">はるかふぇさんに</span>お使いいただいています。</p>
     <p>まだ量産体制は確立していませんが、ご希望があれば可能な限り対応させていただきます。<a href="#contact">公式LINEでお問い合わせください</a>。</p>
    </div>
   </article>
@@ -336,6 +337,16 @@ if (location.hostname.endsWith('nexima.net')) {
     playing = { box, poster };
     frame.focus();
   });
+}
+</script>
+<script src="js/budoux-ja.min.js"></script>
+<script>
+// 言葉の途中で改行しないように、文の切れ目に改行してよい印（wbr）を入れる。
+// iPhoneのブラウザは word-break:auto-phrase に対応していないため。文を直すときは、HTMLの文をそのまま直せばよい。
+{
+  const cutter = document.createElement('budoux-ja').parser.htmlProcessor;
+  cutter.separator = document.createElement('wbr');
+  cutter.applyToElement(document.body);
 }
 </script>
 </body>

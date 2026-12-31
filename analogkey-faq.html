@@ -22,6 +22,8 @@
 body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
 img{display:block;max-width:100%;height:auto}
 h1,h2,p,ul{margin:0}
+h1,h2,h3,h4,summary{text-wrap:balance}
+.nb{display:inline-block}
 h1,h2{font-weight:700;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .in{max-width:860px;margin:auto;padding-inline:clamp(20px,5vw,40px)}
 header .in{padding-block:20px}
@@ -193,7 +195,7 @@ footer .note a{color:inherit;text-decoration:underline}
   <p>カードを拾った人が、簡単に当てられる数ではありません。</p>
  </section>
  <section class="point">
-  <h3><span class="no">2</span><span>同じ文字配列のカードを、もう一度購入できます</span></h3>
+  <h3><span class="no">2</span><span>同じ文字配列のカードを、<span class="nb">もう一度</span>購入できます</span></h3>
   <p>カード左上の「Ver」の番号が同じなら、文字の並びも同じです。</p>
   <p>以前の番号のカードも、Neximaが製作を続けているかぎり、ご注文を受けてお作りします。お届けまで、お時間をいただく場合があります。</p>
   <p>新しいカードに今の合言葉を足せば、これまでと同じパスワードを作れます。<br>サイトごとにパスワードを変え直す必要はありません。</p>
@@ -381,6 +383,16 @@ if (location.hostname.endsWith('nexima.net')) {
     playing = { box, poster };
     frame.focus();
   });
+}
+</script>
+<script src="js/budoux-ja.min.js"></script>
+<script>
+// 言葉の途中で改行しないように、文の切れ目に改行してよい印（wbr）を入れる。
+// iPhoneのブラウザは word-break:auto-phrase に対応していないため。文を直すときは、HTMLの文をそのまま直せばよい。
+{
+  const cutter = document.createElement('budoux-ja').parser.htmlProcessor;
+  cutter.separator = document.createElement('wbr');
+  cutter.applyToElement(document.body);
 }
 </script>
 </body>
