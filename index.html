@@ -114,13 +114,7 @@ footer .note a{color:inherit;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.linebar{transition:none}}
 </style>
 <!-- アクセス解析（Microsoft Clarity） -->
-<script>
-(function(c,l,a,r,i,t,y){
-  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window, document, "clarity", "script", "1003e1utoow");
-</script>
+<script src="analytics.js?v=1"></script>
 </head>
 <body>
 <header><div class="in"><img src="images/logo.jpg" width="594" height="136" alt="Nexima"></div></header>
@@ -329,7 +323,7 @@ if (location.hostname.endsWith('nexima.net')) {
     const box = document.createElement('div');
     const frame = document.createElement('iframe');
     const src = new URL('https://www.youtube-nocookie.com/embed/' + poster.dataset.src);
-    for (const k of ['autoplay', 'playsinline']) src.searchParams.set(k, 1);
+    for (const k of ['autoplay', 'playsinline', 'enablejsapi']) src.searchParams.set(k, 1);
     src.searchParams.set('rel', 0);
     box.className = 'poster';
     frame.src = src;
