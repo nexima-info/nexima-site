@@ -43,6 +43,9 @@ details[open] summary::after{margin-top:6px;transform:rotate(225deg)}
 .a{display:grid;gap:1em;padding:0 0 28px}
 .a .key{text-wrap:balance;word-break:auto-phrase;font-size:18px;font-weight:700;color:var(--red)}
 .a ul{padding-left:1.3em;display:grid;gap:.5em}
+.point{background:#f3f3f2;padding:18px;display:grid;gap:.8em;word-break:auto-phrase}
+.point h3{display:flex;margin:0;font-size:19px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.point .no{flex:none;font-weight:700}
 .lead{display:grid;gap:14px;padding:16px 0 28px;border-bottom:1px solid var(--line)}
 .lead h2{font-size:clamp(27px,4vw,36px)}
 .lead h3{margin:14px 0 0;font-size:clamp(20px,2.6vw,24px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
@@ -173,10 +176,24 @@ footer .note a{color:inherit;text-decoration:underline}
 </div></details>
 
 <details id="lost"><summary><b>Q</b>カードをなくしたら、どうなりますか？</summary><div class="a">
- <p class="key">拾った人がカードを見ても、合言葉が分からなければ、パスワードは完成しません。</p>
- <p>カード左上の「Ver」の番号が同じカードと、合言葉があれば、同じパスワードを作れます。届いたら、この番号を控えておいてください。</p>
- <p>合言葉を書いた「NFC合言葉カード」は、パスワード生成カードと一緒に持ち歩かず、ご自宅で保管してください。2枚を分けておくことが、備えになります。</p>
- <p class="note">同じ番号のカードを、将来にわたってご提供できることを保証するものではありません。</p>
+ <p class="key">カードだけでは、パスワードは完成しません。同じ番号のカードがあれば、また同じパスワードを作れます。</p>
+ <section class="point">
+  <h3><span class="no">1</span><span>拾った人が見ても、パスワードは完成しません</span></h3>
+  <p>カードから分かるのは、8文字までです。<br>あなたが決めた合言葉は、カードのどこにも書かれていません。</p>
+  <p>合言葉だけで、これだけの組み合わせがあります。</p>
+  <ul>
+   <li>5文字：<strong>約73億通り</strong></li>
+   <li>8文字：<strong>約6,000兆通り</strong>（5文字の約83万倍）</li>
+  </ul>
+  <p>カードを拾った人が、簡単に当てられる数ではありません。</p>
+ </section>
+ <section class="point">
+  <h3><span class="no">2</span><span>同じ文字配列のカードを、もう一度購入できます</span></h3>
+  <p>カード左上の「Ver」の番号が同じなら、文字の並びも同じです。以前の番号のカードも、ご注文を受けてお作りします。</p>
+  <p>新しいカードに今の合言葉を足せば、これまでと同じパスワードを作れます。<br>サイトごとにパスワードを変え直す必要はありません。</p>
+ </section>
+ <p>届いたら「Ver」の番号を控え、合言葉を書いた「NFC合言葉カード」は、別にしてご自宅で保管してください。</p>
+ <p class="note">※組み合わせの数は、英字の大文字・小文字、数字、記号の94種類を不規則に並べた場合の計算です。名前や誕生日などは推測されやすいので、避けてください。</p>
 </div></details>
 
 <details id="length"><summary><b>Q</b>合言葉は、何文字にすればよいですか？</summary><div class="a">
