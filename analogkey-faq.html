@@ -64,7 +64,10 @@ details[open] summary::after{margin-top:6px;transform:rotate(225deg)}
 .num .note{color:#e3ecf4}
 .count{border-top:1px solid #fff6;padding-top:14px;display:grid;gap:8px;font-size:14px;line-height:1.75;color:#e3ecf4;scroll-margin-top:16px}
 .count p strong{display:block;margin-top:4px;font-size:16px;color:#ffe14d}
-.count h4{margin:0;font-size:15px;color:#fff}
+.count details{border:1px solid #fff6;border-radius:4px;margin-top:4px}
+.count summary{grid-template-columns:minmax(0,1fr) 20px;padding:12px 14px;font-size:16px;color:#fff}
+.count summary::after{border-color:#fff}
+.count-in{display:grid;gap:8px;padding:0 14px 14px}
 .count table{width:100%;border-collapse:collapse;line-height:1.5}
 .count th,.count td{padding:8px 8px 8px 0;border-bottom:1px solid #fff4;text-align:left;font-weight:400;word-break:keep-all}
 .count thead th{font-size:13px}
@@ -128,7 +131,7 @@ footer .note a{color:inherit;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){.linebar{transition:none}}
 </style>
 <!-- アクセス解析（Microsoft Clarity） -->
-<script src="analytics.js?v=1"></script>
+<script src="analytics.js?v=2"></script>
 </head>
 <body>
 <header><div class="in"><a href="https://nexima.net/"><img src="images/logo.jpg" width="594" height="136" alt="Nexima トップページへ"></a></div></header>
@@ -165,9 +168,11 @@ footer .note a{color:inherit;text-decoration:underline}
    <div><dt>合言葉が5文字</dt><dd>約<b>73億</b>通り</dd></div>
    <div><dt>合言葉が8文字</dt><dd>約<b>6,000兆</b>通り<small>5文字の約83万倍</small></dd></div>
   </dl>
-  <section class="count" id="kazoe">
-   <h4>組み合わせの数え方</h4>
+  <div class="count">
+   <p>文字を不規則に選んだ場合の数です。名前やよくある単語を使うと、当てられやすくなります。</p>
+   <p>見本の「Sakura5!」は、説明のための簡単な言葉です。</p>
    <p>使う文字の種類を増やすほど、組み合わせは大幅に増えます。<strong>合言葉に記号も入れることをお勧めしているのは、このためです。</strong></p>
+   <details id="kazoe"><summary>数え方を見る</summary><div class="count-in">
    <table>
     <thead><tr><th scope="col">計算に<wbr>使った文字</th><th scope="col">5文字の<wbr>合言葉</th><th scope="col">8文字の<wbr>合言葉</th></tr></thead>
     <tbody>
@@ -177,7 +182,8 @@ footer .note a{color:inherit;text-decoration:underline}
    </table>
    <p>94種類は、英字の大文字・小文字、数字、記号をすべて使えるとした数です。<br>Makuakeのページでは、使う文字を約70種類に絞り、控えめに計算した数を載せています。</p>
    <p>計算の条件が違うだけで、どちらも、文字を不規則に選んだ場合の数です。</p>
-  </section>
+   </div></details>
+  </div>
  </div>
  <p class="note">文字は見本です。実際のカードとは異なります。見本の合言葉は、そのまま使わないでください。</p>
 </div>
@@ -198,9 +204,14 @@ footer .note a{color:inherit;text-decoration:underline}
   <h3><span class="no">2</span><span>同じ文字配列のカードを、<span class="nb">もう一度</span>購入できます</span></h3>
   <p>カード左上の「Ver」の番号が同じなら、文字の並びも同じです。</p>
   <p>以前の番号のカードも、Neximaが製作を続けているかぎり、ご注文を受けてお作りします。お届けまで、お時間をいただく場合があります。</p>
+  <p>届いたら、カード左上の「Ver」の番号を、NFC合言葉カードにも書いておいてください。<br>買い直すときは、この番号でご注文いただけます。</p>
+  <figure class="wood">
+   <img src="images/use-tape.jpg?v=2" width="960" height="540" loading="lazy" alt="木製のNFC合言葉カードの左上に、ベージュのマスキングテープを貼り、黒い油性ペンでVer1と書いた例">
+   <figcaption class="note">左上に「Ver1」と書いた例です。鉛筆で、カードに直に書いてもかまいません。</figcaption>
+  </figure>
   <p>新しいカードに今の合言葉を足せば、これまでと同じパスワードを作れます。<br>サイトごとにパスワードを変え直す必要はありません。</p>
  </section>
- <p>届いたら「Ver」の番号を控え、合言葉を書いた「NFC合言葉カード」は、別にしてご自宅で保管してください。</p>
+ <p>合言葉を書いた「NFC合言葉カード」は、パスワード生成カードとは別にして、ご自宅で保管してください。</p>
  <p class="note">※組み合わせの数は、英字の大文字・小文字、数字、記号の94種類を不規則に並べた場合の計算です（<a href="#kazoe">数え方の説明</a>）。名前や誕生日などは推測されやすいので、避けてください。</p>
 </div></details>
 
@@ -212,8 +223,10 @@ footer .note a{color:inherit;text-decoration:underline}
 
 <details id="forgot"><summary><b>Q</b>合言葉を忘れたら、どうすればよいですか？</summary><div class="a">
  <p class="key">セットの「NFC合言葉カード」に手書きで控えておけば、ご自宅で見て確かめられます。</p>
- <p>木製のカードで、合言葉を書く欄があります。引き出しや金庫など、人の目に触れない場所で保管してください。</p>
- <p>控えもないときは、各サイトの「パスワードを忘れた方」などから、設定し直せます。合言葉は当社も知らない、あなただけのものなので、当社でお調べすることはできません。</p>
+ <p>木製のカードで、合言葉を書く欄があります。</p>
+ <p>控えに書くのは、合言葉と「Ver」の番号だけで足ります。パスワードの全部を書かなければ、控えだけでは、パスワードは完成しません。</p>
+ <p>パスワード生成カードとは別にして、引き出しや金庫など、人の目に触れない場所で保管してください。</p>
+ <p>カードや控えがないときも、各サイトの「パスワードを忘れた方」などから、設定し直せます。合言葉は当社も知らない、あなただけのものなので、当社でお調べすることはできません。</p>
 </div></details>
 
 <details id="others"><summary><b>Q</b>同じカードを持つ人に、パスワードを知られませんか？</summary><div class="a">
@@ -224,7 +237,8 @@ footer .note a{color:inherit;text-decoration:underline}
 </div></details>
 
 <details id="same"><summary><b>Q</b>カードの文字は、1枚ずつ違いますか？</summary><div class="a">
- <p class="key">並びは同じ年のカードで共通ですが、できるパスワードは人それぞれです。ご自分で決めた「合言葉」を足すからです。</p>
+ <p class="key">できるパスワードは、人それぞれです。ご自分で決めた「合言葉」を足すからです。</p>
+ <p>カードの文字の並びは、同じ年のカードで共通です。</p>
  <p>1枚ずつ違うカードには、同じカードを他の人が持たないという良さがあります。AnalogKeyは、その「自分だけ」を、カードではなく合言葉でつくります。</p>
  <p>合言葉はカードのどこにも書かれておらず、販売する当社も知りません。不規則な8文字にすれば、合言葉だけで約6,000兆通りになります。</p>
  <p>共通だからこその良さもあります。1枚ごとに違う番号を管理しなくても、「Ver」の番号が同じカードがあれば、なくしたときに同じパスワードを作り直せます。</p>
@@ -232,31 +246,32 @@ footer .note a{color:inherit;text-decoration:underline}
 </div></details>
 
 <details id="overlap"><summary><b>Q</b>別のサイトと、同じ8文字になることはありますか？</summary><div class="a">
- <p class="key">重なることはありますが、合言葉を分ければ、違うパスワードにできます。</p>
- <p>AnalogKeyは、サイトのURLの頭2文字だけで8文字を読み取ります。そのため、頭2文字が同じサイトでは同じ8文字になり、違っていても同じになる場合があります。</p>
- <p>読み方を複雑にすれば、重なりは減らせます。でも、難しくて使わなくなり、元の使い回しに戻ってしまうことの方が、大きなリスクだと考えました。<strong>だからAnalogKeyは、途中で挫折せず、使い続けられることを優先して設計しています。</strong></p>
- <p><strong>使い分けは2つだけです。書いて、ご自宅に置いておくだけなので、管理も簡単です。</strong></p>
+ <p class="key">あります。だから、大切なサイトは合言葉を分けます。</p>
+ <p>カードは、サイトのURLの頭2文字で読みます。<br>例：amazon.co.jp なら「am」</p>
+ <p>読み方を簡単にしたので、別のサイトでも同じ8文字になることがあります。<strong>途中で挫折せず、使い続けられることを優先して設計しています。</strong></p>
+ <p>銀行やメールは、下の段の合言葉を使ってください。普段のサイトとは、違うパスワードになります。</p>
  <figure class="wood">
   <p>上の段：普段用</p>
-  <img src="images/passphrase-card.jpg" width="1400" height="876" alt="木製のNFC合言葉カードの記入例。上の段は四角の後ろにSakura5!、下の段は四角の前にSumire8#と手書きしてある">
+  <img src="images/passphrase-card.jpg?v=2" width="1400" height="876" alt="木製のNFC合言葉カードの記入例。上の段は四角の後ろにSakura5!、下の段は四角の前にSumire8#、左上にVer1と手書きしてある">
   <p>下の段：銀行・メールなど大切なサイト用</p>
   <figcaption class="note">□は、パスワード生成カードの8文字を表しています。<br>※記入例のイメージです。見本の合言葉は、そのまま使わないでください。</figcaption>
  </figure>
  <p>合言葉は、8文字の前に足しても、後ろに足してもかまいません。お好きな方に決めて、写真のように書いておけば、迷いません。</p>
  <p><strong>情報漏洩そのものは、個人の力では止められません。でも、万が一に備えた「防波堤」は、自分で作っておけます。</strong></p>
  <p>合言葉を2つに分けておけば、普段のサイトからパスワードが漏れても、銀行やメールのパスワードは別のものです。被害が芋づる式に広がるのを抑えられます。</p>
- <p>普段用どうしでパスワードが重なったときは、下の段の合言葉に変えるか、そのサイトだけ別のパスワードにしてください。</p>
+ <p>普段のサイトどうしで重なったときは、そのサイトだけ別のパスワードにしてください。</p>
 </div></details>
 
 <details id="rules"><summary><b>Q</b>記号が必要なサイトや、文字数に制限のあるサイトでも使えますか？</summary><div class="a">
- <p class="key">はい。多くのサイトは、合言葉を少し変えるだけで使えます。</p>
+ <p class="key">はい。サイトに合わせて、合言葉を少し変えるだけです。</p>
+ <p>迷ったら、そのサイトだけ別のパスワードにしても大丈夫です。</p>
  <ul>
   <li><strong>記号が必要：</strong>合言葉に記号を1つ入れておけば、そのまま使えます。</li>
   <li><strong>記号が使えない：</strong>合言葉の記号を外します。</li>
   <li><strong>パスワードが長すぎる：</strong>カードの文字を、最初の4文字まで減らせます。大切なサイトは減らさず、別のパスワードにしてください。</li>
   <li><strong>パスワードが短すぎる：</strong>合言葉を2回続けて入れます。</li>
  </ul>
- <p>変え方は、NFC合言葉カードのメモ欄に書いておくと忘れません。それでも使えないサイトは、そのサイトだけ別のパスワードにしてください。</p>
+ <p>変え方は、NFC合言葉カードのメモ欄に書いておくと忘れません。</p>
 </div></details>
 
 <details id="wood"><summary><b>Q</b>木製のNFC合言葉カードは、どんなことに使えますか？</summary><div class="a">
@@ -301,8 +316,8 @@ footer .note a{color:inherit;text-decoration:underline}
  <p>木製のNFC合言葉カードは、合言葉の保管のほかにも使えます。</p>
  <h3>そのままで、できること</h3>
  <ul>
-  <li><img src="images/use-write.jpg?v=2" width="960" height="540" loading="lazy" alt="木製のNFC合言葉カードに、合言葉を書いた例。1段目はマスの右にSakura5!、2段目はマスの左にSumire8#"><strong>合言葉を書いて保管する</strong>パスワード生成カードと一緒に持ち歩かず、ご自宅に置いてください。</li>
-  <li><img src="images/use-tape.jpg" width="960" height="540" loading="lazy" alt="ベージュのマスキングテープに黒い油性ペンで合言葉を書き、カードに貼った例。1段目はマスの右にSakura5!、2段目はマスの左にSumire8#"><strong>テープに書いて、読みやすくする</strong>カードに直に文字を書きたくない場合は、このような使い方もあります。マスキングテープに黒の油性ペンで合言葉を書いてから、カードに貼ります。幅15mm、長さ2.5cmほどが合います。</li>
+  <li><img src="images/use-write.jpg?v=3" width="960" height="540" loading="lazy" alt="木製のNFC合言葉カードに、合言葉を書いた例。左上にVer1、1段目はマスの右にSakura5!、2段目はマスの左にSumire8#"><strong>合言葉を書いて保管する</strong>パスワード生成カードと一緒に持ち歩かず、ご自宅に置いてください。</li>
+  <li><img src="images/use-tape.jpg?v=2" width="960" height="540" loading="lazy" alt="ベージュのマスキングテープに黒い油性ペンで合言葉を書き、カードに貼った例。左上にVer1、1段目はマスの右にSakura5!、2段目はマスの左にSumire8#"><strong>テープに書いて、読みやすくする</strong>カードに直に文字を書きたくない場合は、このような使い方もあります。マスキングテープに黒の油性ペンで合言葉を書いてから、カードに貼ります。幅15mm、長さ2.5cmほどが合います。</li>
   <li><img src="images/use-guide.jpg" width="960" height="540" loading="lazy" alt="カードとスマホを持つ女性。スマホに使い方の動画が出ている"><strong>使い方ガイドを開く</strong>スマホでタッチすると、使い方のガイドが開きます。</li>
   <li><img src="images/use-memo.jpg?v=2" width="960" height="540" loading="lazy" alt="カードの表面に書いたメモの例。○○銀行は2段目、□□役所は小文字だけ、など"><strong>表面にメモを書く</strong>別のルールで作ったサイトの名前と、そのルールを書き留めておけます。</li>
  </ul>

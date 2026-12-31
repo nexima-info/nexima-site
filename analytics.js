@@ -82,7 +82,7 @@
   });
 
   addEventListener('DOMContentLoaded', () => {
-    const names = { same: '1枚ずつ違うか', others: '同じカードの人', lost: 'なくしたら', length: '何文字', forgot: '忘れたら', overlap: '同じ8文字', rules: '記号・文字数', wood: '木製カード', nfc: 'NFC非対応' };
+    const names = { same: '1枚ずつ違うか', others: '同じカードの人', lost: 'なくしたら', length: '何文字', forgot: '忘れたら', overlap: '同じ8文字', rules: '記号・文字数', wood: '木製カード', nfc: 'NFC非対応', kazoe: '数え方' };
     for (const q of document.querySelectorAll('details[id]')) q.addEventListener('toggle', () => {
       if (q.open) { event('質問_' + (names[q.id] || q.id)); add('開いた質問', names[q.id] || q.id); }
     });
