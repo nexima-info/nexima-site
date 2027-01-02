@@ -45,6 +45,12 @@ details[open] summary::after{margin-top:6px;transform:rotate(225deg)}
 .a{display:grid;gap:1em;padding:0 0 28px}
 .a .key{text-wrap:balance;word-break:auto-phrase;font-size:18px;font-weight:700;color:var(--red)}
 .a ul{padding-left:1.3em;display:grid;gap:.5em}
+.a>h3{margin:.6em 0 0;padding-left:10px;border-left:5px solid var(--red);font-size:19px;line-height:1.5}
+.comb{width:100%;max-width:560px;border-collapse:collapse;line-height:1.5;border-top:2px solid var(--ink)}
+.comb th,.comb td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.comb th{width:46%;font-size:15px;font-weight:400}
+.comb td{font-size:20px;font-weight:700}
+.comb small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
 .point{background:#f3f3f2;padding:18px;display:grid;gap:.8em;word-break:auto-phrase}
 .point h3{display:flex;margin:0;font-size:19px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .point .no{flex:none;font-weight:700}
@@ -241,12 +247,21 @@ footer .note a{color:inherit;text-decoration:underline}
 </div></details>
 
 <details id="same"><summary><b>Q</b>カードの文字は、1枚ずつ違いますか？</summary><div class="a">
- <p class="key">できるパスワードは、人それぞれです。ご自分で決めた「合言葉」を足すからです。</p>
- <p>カードの文字の並びは、同じ年のカードで共通です。</p>
- <p>1枚ずつ違うカードには、同じカードを他の人が持たないという良さがあります。AnalogKeyは、その「自分だけ」を、カードではなく合言葉でつくります。</p>
- <p>合言葉はカードのどこにも書かれておらず、販売する当社も知りません。不規則な8文字にすれば、合言葉だけで約6,000兆通りになります。</p>
- <p>共通だからこその良さもあります。1枚ごとに違う番号を管理しなくても、「Ver」の番号が同じカードがあれば、なくしたときに同じパスワードを作り直せます。</p>
- <p class="note">カードの色による違いもありません。</p>
+ <p class="key">カードの文字の並びは、あえて、<span class="nb">同じ年の</span>カードで共通にしています。</p>
+ <p>どれだけ強い仕組みでも、使い方が複雑で、途中で使わなくなっては本末転倒だからです。使うのをやめれば、また同じパスワードの使い回しに戻ってしまいます。</p>
+ <p>だから、続けられることを一番に考えて設計しました。同じ文字のカードなら、なくしても買い直して、そのまま使い続けられます。</p>
+ <p>たとえカードの8文字を知られたとしても、合言葉が守りになることは、下の説明でご理解いただけると思います。</p>
+ <h3>みんな同じ文字なら、弱いのでは？</h3>
+ <p>できるパスワードは、人それぞれです。ご自分で決めた「合言葉」を足すからです。合言葉はカードのどこにも書かれておらず、販売する当社も知りません。</p>
+ <p>カードの8文字を除いた、合言葉だけの組み合わせは、次のとおりです。</p>
+ <table class="comb">
+  <tr><th scope="row"><span class="nb">キャッシュ</span><span class="nb">カードの</span><span class="nb">暗証番号</span><small>（数字4桁）</small></th><td>1万通り</td></tr>
+  <tr><th scope="row"><span class="nb">合言葉</span><span class="nb">5文字</span></th><td><span class="nb">約73億</span><span class="nb">通り</span><small>（暗証番号の約73万倍）</small></td></tr>
+  <tr><th scope="row"><span class="nb">合言葉</span><span class="nb">8文字</span></th><td><span class="nb">約6,000兆</span><span class="nb">通り</span><small>（暗証番号の約6,000億倍）</small></td></tr>
+ </table>
+ <p>銀行やメールなど大切なサイトには、8文字以上をお勧めします。</p>
+ <p>カードの色による違いもありません。</p>
+ <p class="note">※組み合わせの数は、94種類の文字を不規則に並べた場合の計算です。名前や誕生日などは推測されやすいので、避けてください。</p>
 </div></details>
 
 <details id="overlap"><summary><b>Q</b>別のサイトと、同じ8文字になることはありますか？</summary><div class="a">
